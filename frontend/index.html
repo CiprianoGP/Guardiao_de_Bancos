@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardião de Bancos</title>
+  <meta name="description" content="Backups de PostgreSQL com prova de restauração e alertas.">
+  <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="pular" href="#principal">Ir para o conteúdo</a>
+
+  <!-- Login -->
+  <main id="tela-login" class="login" hidden>
+    <form id="form-login" class="login__caixa" autocomplete="on" novalidate>
+      <svg class="marca" width="40" height="40" aria-hidden="true"><use href="/img/icone.svg#selo"/></svg>
+      <h1>Guardião de Bancos</h1>
+      <p class="login__lead">Entre para ver se seus backups realmente restauram.</p>
+      <label>E-mail
+        <input name="email" type="email" autocomplete="username" required>
+      </label>
+      <label>Senha
+        <input name="senha" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="erro" id="erro-login" role="alert" hidden></p>
+      <button class="botao botao--primario" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <!-- Painel -->
+  <div id="tela-painel" hidden>
+    <header class="topo">
+      <div class="topo__marca">
+        <svg class="marca" width="28" height="28" aria-hidden="true"><use href="/img/icone.svg#selo"/></svg>
+        <span>Guardião de Bancos</span>
+      </div>
+      <nav class="topo__nav" aria-label="Seções">
+        <button class="aba" data-aba="bancos" aria-current="page">Bancos</button>
+        <button class="aba" data-aba="alertas">Alertas</button>
+        <button class="aba" data-aba="sistema">Sistema</button>
+      </nav>
+      <button class="botao botao--discreto" id="btn-sair">Sair</button>
+    </header>
+
+    <main id="principal" class="miolo" tabindex="-1">
+      <section id="vista-bancos" aria-labelledby="titulo-bancos">
+        <div class="manchete">
+          <h1 id="titulo-bancos" class="manchete__texto" aria-live="polite"></h1>
+          <button class="botao botao--primario" id="btn-novo">Cadastrar banco</button>
+        </div>
+        <div id="lista-bancos" class="livro" aria-busy="true"></div>
+      </section>
+
+      <section id="vista-alertas" hidden aria-labelledby="titulo-alertas">
+        <div class="manchete">
+          <h1 id="titulo-alertas" class="manchete__texto manchete__texto--menor">Alertas enviados</h1>
+          <button class="botao" id="btn-alerta-teste">Enviar alerta de teste</button>
+        </div>
+        <p id="msg-alerta-teste" class="aviso" role="status" hidden></p>
+        <div id="lista-alertas"></div>
+      </section>
+
+      <section id="vista-sistema" hidden aria-labelledby="titulo-sistema">
+        <div class="manchete">
+          <h1 id="titulo-sistema" class="manchete__texto manchete__texto--menor">Sistema</h1>
+        </div>
+        <div id="conteudo-sistema"></div>
+      </section>
+    </main>
+
+    <!-- Detalhes de um banco -->
+    <aside id="gaveta" class="gaveta" hidden aria-label="Detalhes do banco"></aside>
+    <div id="cortina" class="cortina" hidden></div>
+  </div>
+
+  <!-- Cadastro e edição -->
+  <dialog id="dialogo-banco" class="dialogo" aria-labelledby="titulo-form"></dialog>
+  <dialog id="dialogo-confirmar" class="dialogo dialogo--pequeno" aria-labelledby="titulo-confirmar"></dialog>
+
+  <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>

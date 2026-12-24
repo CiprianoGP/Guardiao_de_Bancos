@@ -1,0 +1,21 @@
+# Segredos e dados: NUNCA publicar (o .env tem senhas; dados/ tem backups, chaves e o histórico)
+.env
+dados/
+*.dump
+*.parcial
+.segredo
+.chave
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor
+.vscode/
+.idea/

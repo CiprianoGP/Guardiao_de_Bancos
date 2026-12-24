@@ -1,0 +1,53 @@
+erDiagram
+    USUARIOS {
+        int id PK
+        string nome
+        string email UK
+        string senha_hash "PBKDF2-SHA256"
+        datetime criado_em
+    }
+    ALVOS {
+        int id PK
+        string nome UK
+        string tipo "postgresql"
+        string host
+        int porta
+        string banco
+        string usuario
+        text senha_cifrada "Fernet"
+        string usuario_restore
+        text senha_restore_cifrada "Fernet"
+        int intervalo_minutos
+        int retencao_qtd
+        float tolerancia_linhas_pct
+        int variacao_tamanho_pct
+        bool ativo
+    }
+    EXECUCOES {
+        int id PK
+        int alvo_id FK
+        string origem "AGENDADA ou MANUAL"
+        string status "SUCESSO, FALHA_BACKUP, FALHA_RESTAURACAO, EM_ANDAMENTO"
+        string etapa
+        datetime iniciado_em
+        datetime finalizado_em
+        string arquivo
+        bool apagado "removido pela retencao"
+        int tamanho_bytes
+        string sha256
+        float duracao_backup_s
+        float duracao_restauracao_s
+        text erro
+        text verificacao_json "tabelas e linhas conferidas"
+    }
+    ALERTAS {
+        int id PK
+        int alvo_id FK "pode ficar nulo"
+        string tipo
+        text mensagem
+        datetime criado_em
+        bool enviado
+        text resultado
+    }
+    ALVOS ||--o{ EXECUCOES : "tem historico"
+    ALVOS |o--o{ ALERTAS : "gera"

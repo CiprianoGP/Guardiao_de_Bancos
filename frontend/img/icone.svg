@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <symbol id="selo" viewBox="0 0 64 64">
+      <rect x="3" y="3" width="58" height="58" rx="14" fill="#1b2430"/>
+      <ellipse cx="32" cy="19" rx="15" ry="6" fill="none" stroke="#eef0f2" stroke-width="3.5"/>
+      <path d="M17 19v12c0 3.3 6.7 6 15 6s15-2.7 15-6V19" fill="none" stroke="#eef0f2" stroke-width="3.5"/>
+      <path d="M17 31v12c0 3.3 6.7 6 15 6 3 0 5.8-.35 8-1" fill="none" stroke="#eef0f2" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="46" cy="46" r="9" fill="#137a4e"/>
+      <path d="M41.8 46.2l3 3 5.6-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+  <use href="#selo"/>
+</svg>
